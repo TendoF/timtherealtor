@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tim The Realtor | Property Sales, Letting, Valuation & Consultancy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Raleway:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --navy: #1a2236;
+    --navy-light: #243047;
+    --red: #e63231;
+    --red-dark: #c42020;
+    --white: #ffffff;
+    --light-gray: #f0f2f5;
+    --mid-gray: #8a8f9a;
+    --text-dark: #1a2236;
+    --text-body: #444;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Raleway', sans-serif;
+    color: var(--text-body);
+    overflow-x: hidden;
+  }
+
+  /* ===== NAVBAR ===== */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 1000;
+    background: var(--navy);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 40px;
+    height: 72px;
+    transition: box-shadow 0.3s;
+  }
+  nav.scrolled { box-shadow: 0 4px 20px rgba(0,0,0,0.4); }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+  .nav-logo svg { width: 36px; height: 36px; fill: none; stroke: var(--white); stroke-width: 1.5; }
+  .nav-logo-text { display: flex; flex-direction: column; line-height: 1; }
+  .nav-logo-text .brand { font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 1.35rem; color: var(--white); letter-spacing: 1px; }
+  .nav-logo-text .sub { font-family: 'Raleway', sans-serif; font-weight: 400; font-size: 0.6rem; color: rgba(255,255,255,0.65); letter-spacing: 3px; text-transform: uppercase; }
+
+  .nav-social { display: flex; gap: 14px; align-items: center; }
+  .nav-social a { color: rgba(255,255,255,0.7); transition: color 0.2s; text-decoration: none; }
+  .nav-social a:hover { color: var(--white); }
+  .nav-social svg { width: 16px; height: 16px; fill: currentColor; }
+
+  .nav-links { display: flex; gap: 30px; align-items: center; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 4px 0;
+    border-bottom: 2px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .nav-links a:hover, .nav-links a.active { color: var(--white); border-bottom-color: var(--red); }
+  .nav-links a.active { color: var(--red); border-bottom-color: var(--red); }
+
+  .hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+  .hamburger span { display: block; width: 24px; height: 2px; background: var(--white); transition: all 0.3s; }
+  .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+  .hamburger.open span:nth-child(2) { opacity: 0; }
+  .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+  .mobile-menu {
+    display: none;
+    position: fixed;
+    top: 72px; left: 0; right: 0;
+    background: var(--navy);
+    z-index: 999;
+    padding: 20px 0;
+    flex-direction: column;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+  .mobile-menu.open { display: flex; }
+  .mobile-menu a {
+    color: rgba(255,255,255,0.85);
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 14px 40px;
+    border-bottom: 1px solid rgba(255,255,255,0.07);
+    transition: color 0.2s, background 0.2s;
+  }
+  .mobile-menu a:hover { color: var(--white); background: rgba(255,255,255,0.05); }
+
+  /* ===== HERO ===== */
+  #home {
+    position: relative;
+    height: 100vh;
+    min-height: 500px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0;
+    background: url('https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=1600&q=80') center/cover no-repeat;
+    transform: scale(1.05);
+    transition: transform 8s ease;
+  }
+  #home.loaded .hero-bg { transform: scale(1); }
+  .hero-overlay { position: absolute; inset: 0; background: rgba(15,22,40,0.52); }
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 0 20px;
+    animation: heroFade 1.1s ease forwards;
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  @keyframes heroFade { to { opacity: 1; transform: translateY(0); } }
+  .hero-content h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.4rem, 6vw, 4.5rem);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.1;
+    margin-bottom: 14px;
+  }
+  .hero-content p {
+    font-size: clamp(0.7rem, 1.5vw, 0.85rem);
+    font-weight: 500;
+    color: rgba(255,255,255,0.85);
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 36px;
+  }
+  .btn-red {
+    display: inline-block;
+    background: var(--red);
+    color: var(--white);
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 16px 42px;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-red:hover { background: var(--red-dark); transform: translateY(-2px); }
+
+  /* ===== WHAT ARE YOU LOOKING FOR ===== */
+  #looking {
+    padding: 70px 40px 0;
+    text-align: center;
+    background: var(--white);
+  }
+  #looking h2 {
+    font-size: clamp(0.7rem, 1.2vw, 0.8rem);
+    font-weight: 500;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--mid-gray);
+    margin-bottom: 30px;
+  }
+  .looking-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    height: 320px;
+  }
+  .looking-card {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .looking-card img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+  .looking-card:hover img { transform: scale(1.05); }
+  .looking-card-overlay {
+    position: absolute; inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.3s;
+  }
+  .looking-card:nth-child(1) .looking-card-overlay { background: rgba(26,34,54,0.65); }
+  .looking-card:nth-child(2) .looking-card-overlay { background: rgba(230,50,49,0.65); }
+  .looking-card:hover .looking-card-overlay { opacity: 0.85; }
+  .looking-card-overlay span {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 700;
+    color: var(--white);
+  }
+
+  /* ===== SECTION HEADER ===== */
+  .section-header {
+    text-align: center;
+    padding: 70px 20px 40px;
+  }
+  .section-header .eyebrow {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--mid-gray);
+    margin-bottom: 10px;
+    display: block;
+  }
+  .section-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 700;
+    color: var(--text-dark);
+    line-height: 1.1;
+  }
+
+  /* ===== PROPERTIES GRID ===== */
+  .properties-section { background: var(--white); }
+  .properties-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 30px;
+  }
+  .property-card {
+    padding: 20px;
+    cursor: pointer;
+    transition: box-shadow 0.25s;
+  }
+  .property-card:hover { box-shadow: 0 8px 30px rgba(0,0,0,0.1); }
+  .property-img-wrap {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4/3;
+    margin-bottom: 16px;
+  }
+  .property-img-wrap img {
+    width: 100%; height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s;
+  }
+  .property-card:hover .property-img-wrap img { transform: scale(1.04); }
+  .property-badge {
+    position: absolute;
+    bottom: 12px; left: 12px;
+    background: var(--red);
+    color: var(--white);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+  }
+  .property-card h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1rem, 2vw, 1.25rem);
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 4px;
+  }
+  .property-card .location {
+    font-size: 0.72rem;
+    color: var(--mid-gray);
+    margin-bottom: 6px;
+  }
+  .property-card .price {
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 14px;
+  }
+  .property-card .price .orig {
+    font-size: 0.78rem;
+    font-weight: 400;
+    color: var(--mid-gray);
+    text-decoration: line-through;
+    margin-left: 6px;
+  }
+  .property-specs {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid #e8eaee;
+    padding-top: 12px;
+    gap: 6px;
+  }
+  .property-spec {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+  }
+  .property-spec svg { width: 18px; height: 18px; stroke: #b0b5bf; fill: none; stroke-width: 1.5; }
+  .property-spec .spec-label { font-size: 0.6rem; color: var(--mid-gray); text-transform: uppercase; letter-spacing: 0.5px; }
+  .property-spec .spec-val { font-size: 0.75rem; font-weight: 700; color: var(--text-dark); }
+
+  .view-more-wrap { text-align: center; padding: 40px 20px 60px; }
+  .btn-red-outline {
+    display: inline-block;
+    background: var(--red);
+    color: var(--white);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 16px 42px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    border: none;
+  }
+  .btn-red-outline:hover { background: var(--red-dark); transform: translateY(-2px); }
+
+  /* divider */
+  hr.section-divider { border: none; border-top: 1px solid #e8eaee; margin: 0 40px; }
+
+  /* ===== TESTIMONIALS ===== */
+  #testimonials { background: var(--navy); padding: 0 20px 0; }
+  .testimonials-eyebrow {
+    text-align: center;
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    padding: 60px 0 0;
+  }
+  .testimonial-slider {
+    position: relative;
+    padding: 30px 0 60px;
+    overflow: hidden;
+  }
+  .testimonial-slides { display: flex; transition: transform 0.5s ease; }
+  .testimonial-slide {
+    min-width: 100%;
+    padding: 0 80px;
+    text-align: center;
+  }
+  .testimonial-slide p {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1rem, 2.2vw, 1.3rem);
+    color: rgba(255,255,255,0.88);
+    line-height: 1.7;
+    font-style: italic;
+    margin-bottom: 20px;
+  }
+  .testimonial-slide .author {
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--red);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-style: normal;
+  }
+  .testimonial-dots {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    padding-bottom: 50px;
+  }
+  .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.3);
+    cursor: pointer;
+    transition: background 0.2s;
+    border: none;
+  }
+  .dot.active { background: var(--white); }
+  .testimonial-arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: rgba(255,255,255,0.5);
+    cursor: pointer;
+    font-size: 1.5rem;
+    padding: 10px;
+    transition: color 0.2s;
+    z-index: 2;
+  }
+  .testimonial-arrow:hover { color: var(--white); }
+  .testimonial-arrow.prev { left: 20px; }
+  .testimonial-arrow.next { right: 20px; }
+
+  /* ===== CONTACT INFO STRIP ===== */
+  #contact-info {
+    background: var(--light-gray);
+    padding: 60px 40px;
+    text-align: center;
+  }
+  .contact-info-eyebrow {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--mid-gray);
+    margin-bottom: 40px;
+    display: block;
+  }
+  .contact-info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+  .contact-info-item { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+  .contact-info-icon {
+    width: 52px; height: 52px;
+    border: 2px solid var(--red);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--red);
+  }
+  .contact-info-icon svg { width: 22px; height: 22px; stroke: var(--red); fill: none; stroke-width: 1.5; }
+  .contact-info-item h4 { font-size: 0.85rem; font-weight: 700; color: var(--text-dark); text-transform: uppercase; letter-spacing: 1px; }
+  .contact-info-item p { font-size: 0.78rem; color: var(--mid-gray); line-height: 1.6; }
+  .contact-info-item a { color: var(--mid-gray); text-decoration: none; }
+  .contact-info-item a:hover { color: var(--red); }
+
+  /* ===== CONTACT FORM ===== */
+  #contact {
+    background: var(--navy);
+    padding: 70px 40px;
+  }
+  .contact-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1.4fr;
+    gap: 60px;
+    align-items: start;
+  }
+  .contact-left h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.5rem, 3vw, 2.2rem);
+    font-weight: 700;
+    color: var(--white);
+    line-height: 1.2;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 24px;
+  }
+  .contact-left p {
+    font-size: 0.82rem;
+    color: rgba(255,255,255,0.6);
+    line-height: 1.8;
+  }
+  .contact-right .form-label {
+    display: block;
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .contact-form-header {
+    font-size: 0.72rem;
+    font-weight: 500;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.5);
+    margin-bottom: 30px;
+    display: block;
+  }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+  .form-group { margin-bottom: 20px; }
+  .form-group input, .form-group textarea {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid rgba(255,255,255,0.3);
+    color: var(--white);
+    font-family: 'Raleway', sans-serif;
+    font-size: 0.82rem;
+    padding: 8px 0;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-group input:focus, .form-group textarea:focus { border-bottom-color: var(--white); }
+  .form-group input::placeholder, .form-group textarea::placeholder { color: rgba(255,255,255,0.3); }
+  .form-group textarea { height: 80px; resize: none; }
+  .radio-group { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; }
+  .radio-label {
+    display: flex; align-items: center; gap: 8px;
+    font-size: 0.78rem; color: rgba(255,255,255,0.7); cursor: pointer;
+  }
+  .radio-label input[type="radio"] {
+    width: 16px; height: 16px;
+    accent-color: var(--red);
+    border-bottom: none;
+    padding: 0;
+  }
+  .interested-label {
+    font-size: 0.72rem;
+    color: rgba(255,255,255,0.6);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  /* ===== MAP ===== */
+  .map-section {
+    width: 100%;
+    height: 380px;
+    overflow: hidden;
+  }
+  .map-section iframe { width: 100%; height: 100%; border: none; filter: grayscale(0.2); }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--navy);
+    padding: 60px 40px 30px;
+  }
+  .footer-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1.2fr 1.5fr;
+    gap: 50px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .footer-logo { margin-bottom: 20px; }
+  .footer-social { display: flex; gap: 14px; margin-top: 20px; }
+  .footer-social a { color: rgba(255,255,255,0.5); transition: color 0.2s; text-decoration: none; }
+  .footer-social a:hover { color: var(--white); }
+  .footer-social svg { width: 18px; height: 18px; fill: currentColor; }
+  .footer-nav h4, .footer-address h4 {
+    font-size: 0.72rem;
+    font-weight: 600;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+  .footer-nav ul { list-style: none; }
+  .footer-nav ul li { margin-bottom: 10px; }
+  .footer-nav ul li a {
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    font-size: 0.82rem;
+    transition: color 0.2s;
+  }
+  .footer-nav ul li a:hover { color: var(--white); }
+  .footer-address p { font-size: 0.8rem; color: rgba(255,255,255,0.6); line-height: 1.8; }
+  .footer-address a { color: rgba(255,255,255,0.6); text-decoration: none; }
+  .footer-address a:hover { color: var(--white); }
+  .footer-bottom {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding-top: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .footer-bottom p { font-size: 0.72rem; color: rgba(255,255,255,0.4); }
+
+  /* ===== WHATSAPP BUTTON ===== */
+  .whatsapp-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    z-index: 900;
+    background: var(--red);
+    color: var(--white);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 22px;
+    text-decoration: none;
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    box-shadow: 0 6px 24px rgba(230,50,49,0.4);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .whatsapp-btn:hover { transform: translateY(-3px); box-shadow: 0 10px 32px rgba(230,50,49,0.5); }
+  .whatsapp-btn svg { width: 20px; height: 20px; fill: white; }
+
+  /* ===== MODAL ===== */
+  .modal-overlay {
+    display: none;
+    position: fixed; inset: 0;
+    background: rgba(0,0,0,0.8);
+    z-index: 2000;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: var(--white);
+    max-width: 700px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    animation: modalIn 0.3s ease;
+  }
+  @keyframes modalIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+  .modal-close {
+    position: absolute; top: 16px; right: 16px;
+    background: none; border: none; cursor: pointer;
+    font-size: 1.4rem; color: var(--mid-gray);
+    line-height: 1; z-index: 1;
+  }
+  .modal-close:hover { color: var(--text-dark); }
+  .modal img { width: 100%; aspect-ratio: 16/9; object-fit: cover; }
+  .modal-body { padding: 28px 32px; }
+  .modal-badge {
+    display: inline-block;
+    background: var(--red);
+    color: var(--white);
+    font-size: 0.62rem;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    margin-bottom: 12px;
+  }
+  .modal-body h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 6px;
+  }
+  .modal-body .modal-location { font-size: 0.78rem; color: var(--mid-gray); margin-bottom: 8px; }
+  .modal-body .modal-price { font-size: 1.1rem; font-weight: 700; color: var(--text-dark); margin-bottom: 16px; }
+  .modal-body p { font-size: 0.82rem; color: var(--text-body); line-height: 1.8; margin-bottom: 20px; }
+  .modal-cta {
+    display: inline-block;
+    background: var(--red);
+    color: var(--white);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 14px 32px;
+    text-decoration: none;
+    transition: background 0.2s;
+  }
+  .modal-cta:hover { background: var(--red-dark); }
+
+  /* ===== SCROLL ANIMATIONS ===== */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    nav { padding: 0 20px; }
+    .nav-links, .nav-social { display: none; }
+    .hamburger { display: flex; }
+
+    .looking-grid { height: 220px; }
+    .properties-grid { grid-template-columns: 1fr; padding: 0 16px; }
+    .contact-info-grid { grid-template-columns: 1fr; gap: 36px; }
+    .contact-inner { grid-template-columns: 1fr; gap: 36px; }
+    #contact { padding: 50px 20px; }
+    .form-row { grid-template-columns: 1fr; }
+    .testimonial-slide { padding: 0 44px; }
+    .footer-inner { grid-template-columns: 1fr; gap: 36px; }
+    #looking { padding: 50px 20px 0; }
+  }
+
+  @media (max-width: 600px) {
+    nav { height: 60px; }
+    .mobile-menu { top: 60px; }
+    .mobile-menu a { font-size: 0.78rem; padding: 12px 24px; }
+
+    #home { height: 100svh; }
+    .hero-content h1 { font-size: 1.9rem; }
+    .hero-content p { font-size: 0.65rem; letter-spacing: 2.5px; }
+
+    .looking-grid { grid-template-columns: 1fr; height: auto; }
+    .looking-card { height: 160px; }
+
+    .section-header { padding: 50px 16px 28px; }
+    .section-header h2 { font-size: 1.5rem; }
+
+    .property-specs { grid-template-columns: repeat(4,1fr); gap: 4px; }
+    .property-spec .spec-label { font-size: 0.55rem; }
+    .property-spec .spec-val { font-size: 0.7rem; }
+
+    .testimonial-slide { padding: 0 36px; }
+    .testimonial-slide p { font-size: 0.9rem; }
+
+    #contact-info { padding: 50px 20px; }
+
+    .contact-left h3 { font-size: 1.4rem; }
+    .footer-inner { gap: 28px; }
+    footer { padding: 44px 20px 24px; }
+    .footer-bottom { flex-direction: column; align-items: flex-start; }
+
+    .whatsapp-btn { padding: 12px 16px; font-size: 0.72rem; bottom: 20px; right: 16px; }
+    .section-header .eyebrow { font-size: 0.65rem; }
+
+    .btn-red { font-size: 0.75rem; padding: 14px 34px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a href="#home" class="nav-logo">
+    <svg viewBox="0 0 40 40">
+      <path d="M4 20 L20 6 L36 20" stroke-linecap="round" stroke-linejoin="round"/>
+      <rect x="11" y="20" width="18" height="14" rx="1"/>
+      <rect x="16" y="26" width="8" height="8" rx="0.5"/>
+    </svg>
+    <div class="nav-logo-text">
+      <span class="brand">TIM</span>
+      <span class="sub">The Realtor</span>
+    </div>
+  </a>
+
+  <div class="nav-social">
+    <a href="https://wa.me/263776238293" target="_blank" aria-label="WhatsApp">
+      <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.984-1.408A9.954 9.954 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z" fill="none" stroke-width="1.5" stroke="currentColor"/></svg>
+    </a>
+    <a href="mailto:teemangasi@gmail.com" aria-label="Email">
+      <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+    </a>
+  </div>
+
+  <ul class="nav-links">
+    <li><a href="#home" class="active" onclick="setActive(this)">Home</a></li>
+    <li><a href="#properties-sale" onclick="setActive(this)">Properties</a></li>
+    <li><a href="#testimonials" onclick="setActive(this)">About</a></li>
+    <li><a href="#contact" onclick="setActive(this)">Contact</a></li>
+  </ul>
+
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<div class="mobile-menu" id="mobileMenu">
+  <a href="#home" onclick="closeMobile()">Home</a>
+  <a href="#properties-sale" onclick="closeMobile()">Properties</a>
+  <a href="#testimonials" onclick="closeMobile()">About</a>
+  <a href="#contact" onclick="closeMobile()">Contact</a>
+</div>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <h1>Premium Properties<br>in Zimbabwe</h1>
+    <p>Exclusively by Tim The Realtor</p>
+    <a href="#properties-sale" class="btn-red">Explore</a>
+  </div>
+</section>
+
+<!-- WHAT ARE YOU LOOKING FOR -->
+<section id="looking" class="fade-up">
+  <h2>What Are You Looking For?</h2>
+  <div class="looking-grid">
+    <a class="looking-card" href="#properties-sale">
+      <img src="https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=800&q=80" alt="Properties for Sale" loading="lazy">
+      <div class="looking-card-overlay"><span>Buy</span></div>
+    </a>
+    <a class="looking-card" href="#properties-rent">
+      <img src="https://images.unsplash.com/photo-1484154218962-a197022b5858?w=800&q=80" alt="Properties for Rent" loading="lazy">
+      <div class="looking-card-overlay"><span>Rent</span></div>
+    </a>
+  </div>
+</section>
+
+<!-- FOR SALE SECTION -->
+<section id="properties-sale" class="properties-section">
+  <div class="section-header fade-up">
+    <span class="eyebrow">New Properties</span>
+    <h2>For Sale</h2>
+  </div>
+  <div class="properties-grid" id="saleGrid">
+    <!-- Populated by JS -->
+  </div>
+  <div class="view-more-wrap fade-up">
+    <button class="btn-red-outline" onclick="toggleAllSale()">View More</button>
+  </div>
+</section>
+
+<hr class="section-divider">
+
+<!-- FOR RENT SECTION -->
+<section id="properties-rent" class="properties-section">
+  <div class="section-header fade-up">
+    <span class="eyebrow">New Properties</span>
+    <h2>For Rent</h2>
+  </div>
+  <div class="properties-grid" id="rentGrid">
+    <!-- Populated by JS -->
+  </div>
+  <div class="view-more-wrap fade-up">
+    <button class="btn-red-outline" onclick="scrollContact()">Enquire Now</button>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <p class="testimonials-eyebrow">Client Stories</p>
+  <div class="testimonial-slider">
+    <div class="testimonial-slides" id="testSlides">
+      <div class="testimonial-slide">
+        <p>"Tim helped me find the perfect stand in Budiriro. His knowledge of the Harare market is unmatched and the process was seamless from start to finish."</p>
+        <span class="author">Tapiwa M., Budiriro</span>
+      </div>
+      <div class="testimonial-slide">
+        <p>"Working with Tim was an absolute pleasure. He was always available, honest about valuations, and got us a great deal on our Waterfalls property."</p>
+        <span class="author">Rudo & Farai C., Waterfalls</span>
+      </div>
+      <div class="testimonial-slide">
+        <p>"I contacted Tim through WhatsApp and within a week I had viewed multiple properties. Professional, responsive, and genuinely cares about his clients."</p>
+        <span class="author">Blessing N., Alexander Park</span>
+      </div>
+    </div>
+    <button class="testimonial-arrow prev" onclick="slideTest(-1)">&#8249;</button>
+    <button class="testimonial-arrow next" onclick="slideTest(1)">&#8250;</button>
+  </div>
+  <div class="testimonial-dots" id="testDots"></div>
+</section>
+
+<!-- CONTACT INFO STRIP -->
+<section id="contact-info" class="fade-up">
+  <span class="contact-info-eyebrow">Your Dream Property Is One Step Away!</span>
+  <div class="contact-info-grid">
+    <div class="contact-info-item">
+      <div class="contact-info-icon">
+        <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 9.08 19.79 19.79 0 01.01 .4 2 2 0 012 .01h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <h4>Call Us</h4>
+      <p><a href="tel:+263776238293">+263 77 623 8293</a></p>
+    </div>
+    <div class="contact-info-item">
+      <div class="contact-info-icon">
+        <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round"/><circle cx="12" cy="10" r="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <h4>Find Us</h4>
+      <p>Samora Machel Ave W<br>Harare, Zimbabwe</p>
+    </div>
+    <div class="contact-info-item">
+      <div class="contact-info-icon">
+        <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" stroke-linecap="round" stroke-linejoin="round"/><polyline points="22,6 12,13 2,6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <h4>Email Us</h4>
+      <p><a href="mailto:teemangasi@gmail.com">teemangasi@gmail.com</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT FORM -->
+<section id="contact">
+  <div class="contact-inner">
+    <div class="contact-left fade-up">
+      <h3>Find Your<br>Next Home</h3>
+      <p>Whether you're buying, renting or looking for a valuation, Tim The Realtor is here to guide you every step of the way. Reach out and let's find your perfect property in Zimbabwe.</p>
+    </div>
+    <div class="contact-right fade-up">
+      <span class="contact-form-header">Contact Us</span>
+      <div class="form-row">
+        <div class="form-group">
+          <label class="form-label">First Name *</label>
+          <input type="text" placeholder="First Name" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Last Name *</label>
+          <input type="text" placeholder="Last Name" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Email *</label>
+        <input type="email" placeholder="your@email.com" required>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Phone</label>
+        <input type="tel" placeholder="+263 ...">
+      </div>
+      <div class="form-group">
+        <span class="interested-label">Interested In</span>
+        <div class="radio-group">
+          <label class="radio-label"><input type="radio" name="interest" value="buy"> Buy</label>
+          <label class="radio-label"><input type="radio" name="interest" value="rent"> Rent</label>
+          <label class="radio-label"><input type="radio" name="interest" value="valuation"> Valuation</label>
+          <label class="radio-label"><input type="radio" name="interest" value="other"> Other</label>
+        </div>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Message</label>
+        <textarea placeholder="Tell us what you're looking for..."></textarea>
+      </div>
+      <button class="btn-red" onclick="submitForm(event)">Submit</button>
+    </div>
+  </div>
+</section>
+
+<!-- MAP -->
+<div class="map-section">
+  <iframe
+    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3797.5!2d31.0335!3d-17.8252!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1931a4e706b17265%3A0x8f2d4b7e6f7c1234!2sSamora%20Machel%20Ave%20W%2C%20Harare%2C%20Zimbabwe!5e0!3m2!1sen!2szw!4v1713720000000!5m2!1sen!2szw"
+    allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+  </iframe>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">
+        <a href="#home" class="nav-logo" style="text-decoration:none;">
+          <svg viewBox="0 0 40 40" style="width:32px;height:32px;stroke:white;fill:none;stroke-width:1.5;">
+            <path d="M4 20 L20 6 L36 20" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="11" y="20" width="18" height="14" rx="1"/>
+            <rect x="16" y="26" width="8" height="8" rx="0.5"/>
+          </svg>
+          <div class="nav-logo-text">
+            <span class="brand" style="font-size:1.1rem;">TIM</span>
+            <span class="sub">The Realtor</span>
+          </div>
+        </a>
+      </div>
+      <p style="font-size:0.78rem;color:rgba(255,255,255,0.5);line-height:1.8;max-width:260px;">Property sales, letting, valuation &amp; consultancy services across Zimbabwe.</p>
+      <div class="footer-social">
+        <a href="https://wa.me/263776238293" target="_blank" aria-label="WhatsApp">
+          <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.984-1.408A9.954 9.954 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z" fill="none" stroke-width="0"/></svg>
+        </a>
+        <a href="mailto:teemangasi@gmail.com" aria-label="Email">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </a>
+      </div>
+    </div>
+    <div class="footer-nav">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#properties-sale">Properties</a></li>
+        <li><a href="#testimonials">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-address">
+      <h4>Contact</h4>
+      <p>
+        Samora Machel Ave W<br>
+        Harare, Zimbabwe<br>
+        <a href="tel:+263776238293">+263 77 623 8293</a><br>
+        <a href="mailto:teemangasi@gmail.com">teemangasi@gmail.com</a>
+      </p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p>&copy; 2025 Tim The Realtor. All rights reserved.</p>
+    <p>Property sales, letting, valuation &amp; consultancy</p>
+  </div>
+</footer>
+
+<!-- WHATSAPP CHAT BUTTON -->
+<a href="https://wa.me/263776238293" target="_blank" class="whatsapp-btn" aria-label="Chat on WhatsApp">
+  <svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347zM12 2C6.477 2 2 6.477 2 12c0 1.89.525 3.66 1.438 5.168L2 22l4.984-1.408A9.954 9.954 0 0012 22c5.523 0 10-4.477 10-10S17.523 2 12 2z"/></svg>
+  Let's Chat!
+</a>
+
+<!-- PROPERTY MODAL -->
+<div class="modal-overlay" id="modal" onclick="closeModalOutside(event)">
+  <div class="modal">
+    <button class="modal-close" onclick="closeModal()">&#215;</button>
+    <img id="modal-img" src="" alt="">
+    <div class="modal-body">
+      <span class="modal-badge" id="modal-badge"></span>
+      <h2 id="modal-title"></h2>
+      <p class="modal-location" id="modal-location"></p>
+      <p class="modal-price" id="modal-price"></p>
+      <p id="modal-desc"></p>
+      <a href="https://wa.me/263776238293" target="_blank" class="modal-cta">Enquire on WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== PROPERTY DATA =====
+const saleProperties = [
+  {
+    title: "Budiriro Cabs Stand",
+    location: "Budiriro, Harare, Zimbabwe",
+    price: "US$25,000",
+    origPrice: null,
+    type: "BUY",
+    beds: null, baths: null, levels: null, sqft: null,
+    desc: "Prime residential stand in Budiriro Cabs area. Excellent investment opportunity in a well-established suburb. Ready to develop.",
+    img: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800&q=80"
+  },
+  {
+    title: "Waterfalls Prospect Property",
+    location: "Waterfalls, Harare, Zimbabwe",
+    price: "US$125,000",
+    origPrice: "US$130,000",
+    type: "BUY",
+    beds: 3, baths: 2, levels: 1, sqft: 1800,
+    desc: "Beautiful property in the sought-after Waterfalls area. Spacious rooms, secure garden and close to all amenities. Priced to sell.",
+    img: "https://images.unsplash.com/photo-1568605114967-8130f3a36994?w=800&q=80"
+  },
+  {
+    title: "Nyeredzi Ridge Stands",
+    location: "Pomona, Harare, Zimbabwe",
+    price: "US$50,000",
+    origPrice: "US$52,000",
+    type: "BUY",
+    beds: null, baths: null, levels: null, sqft: null,
+    desc: "Exclusive stands available in the prestigious Nyeredzi Ridge development in Pomona. Perfect for your dream home with all services in place.",
+    img: "https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=800&q=80"
+  },
+  {
+    title: "St Martins House",
+    location: "St Martins, Harare, Zimbabwe",
+    price: "US$112,000",
+    origPrice: "US$115,000",
+    type: "BUY",
+    beds: 3, baths: 2, levels: 1, sqft: 2100,
+    desc: "For Sale: 3-Bedroom House in St Martins. Neat and modern, fully fenced with outbuildings. Ideal family home in a quiet neighborhood.",
+    img: "https://images.unsplash.com/photo-1605276374104-dee2a0ed3cd6?w=800&q=80"
+  },
+  {
+    title: "Alexander Park Property",
+    location: "Alexander Park, Harare, Zimbabwe",
+    price: "US$700,000",
+    origPrice: "US$750,000",
+    type: "BUY",
+    beds: 5, baths: 4, levels: 2, sqft: 4500,
+    desc: "Luxury home in the prestigious Alexander Park suburb. Immaculate condition, swimming pool, double garage and extensive entertainment areas.",
+    img: "https://images.unsplash.com/photo-1613490493576-7fde63acd811?w=800&q=80"
+  },
+  {
+    title: "Crowhill Stand",
+    location: "Crowhill, Harare, Zimbabwe",
+    price: "US$16,000",
+    origPrice: "US$16,500",
+    type: "BUY",
+    beds: null, baths: null, levels: null, sqft: null,
+    desc: "Stand for sale in Crowhill. Well-located stand in a developing area. Services being installed. Ideal for investment or immediate development.",
+    img: "https://images.unsplash.com/photo-1500382017468-9049fed747ef?w=800&q=80"
+  },
+  {
+    title: "Pomona Nyeredzi Double Stand",
+    location: "Pomona, Harare, Zimbabwe",
+    price: "US$300,000",
+    origPrice: "US$310,000",
+    type: "BUY",
+    beds: null, baths: null, levels: null, sqft: null,
+    desc: "Exceptional double stand in Pomona Nyeredzi. Massive plot ideal for a large estate, commercial development or subdivision.",
+    img: "https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=800&q=80"
+  },
+  {
+    title: "Marondera Commercial Stands",
+    location: "Marondera, Mashonaland East",
+    price: "US$50,000",
+    origPrice: "US$55,000",
+    type: "BUY",
+    beds: null, baths: null, levels: null, sqft: null,
+    desc: "Prime commercial stands in Marondera town. High traffic location, suitable for retail, office or mixed-use development. Title deeds available.",
+    img: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?w=800&q=80"
+  },
+  {
+    title: "Sandton Westgate Stand",
+    location: "Westgate, Harare, Zimbabwe",
+    price: "US$43,000",
+    origPrice: "US$45,000",
+    type: "BUY",
+    beds: null, baths: null, levels: null, sqft: null,
+    desc: "Sandton Westgate Phase 2 stand. Well-serviced residential stand in the growing Westgate area. Build your dream home today.",
+    img: "https://images.unsplash.com/photo-1572120360610-d971b9d7767c?w=800&q=80"
+  },
+  {
+    title: "Marondera Rotsvlei Stands",
+    location: "Marondera, Mashonaland East",
+    price: "US$23,000",
+    origPrice: "US$25,000",
+    type: "BUY",
+    beds: null, baths: null, levels: null, sqft: null,
+    desc: "Residential stands for sale in Marondera Rotsvlei area. Peaceful environment, well-priced and ideal for building. Survey diagrams available.",
+    img: "https://images.unsplash.com/photo-1560518883-ce09059eeffa?w=800&q=80"
+  },
+  {
+    title: "Ruwa Fairview House",
+    location: "Ruwa, Harare, Zimbabwe",
+    price: "US$43,000",
+    origPrice: "US$45,000",
+    type: "BUY",
+    beds: 3, baths: 2, levels: 1, sqft: 1600,
+    desc: "For Sale: 3-Bedroom House in Fairview, Ruwa. Modern finishes, tiled throughout, enclosed yard. Close to schools and shopping centres.",
+    img: "https://images.unsplash.com/photo-1598228723793-52759bba239c?w=800&q=80"
+  },
+  {
+    title: "Norton School",
+    location: "Norton, Mashonaland West",
+    price: "US$900,000",
+    origPrice: "US$950,000",
+    type: "BUY",
+    beds: null, baths: null, levels: null, sqft: null,
+    desc: "Norton School for sale. Land and structures included. Exceptional investment for educational institution, conference facility or development.",
+    img: "https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=800&q=80"
+  }
+];
+
+const rentProperties = [
+  {
+    title: "Upmarket Borrowdale Apartment",
+    location: "Borrowdale, Harare, Zimbabwe",
+    price: "US$1,200 / month",
+    origPrice: null,
+    type: "RENT",
+    beds: 3, baths: 2, levels: 1, sqft: 2000,
+    desc: "Modern 3-bedroom apartment in the heart of Borrowdale. Fully fitted kitchen, 24hr security, swimming pool and gym. Available immediately.",
+    img: "https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=800&q=80"
+  },
+  {
+    title: "Avondale Commercial Space",
+    location: "Avondale, Harare, Zimbabwe",
+    price: "US$1,800 / month",
+    origPrice: null,
+    type: "RENT",
+    beds: null, baths: 2, levels: 1, sqft: 3200,
+    desc: "Prime commercial office space in Avondale. Open plan with private offices, boardroom and reception area. Ample parking, high foot traffic.",
+    img: "https://images.unsplash.com/photo-1497366216548-37526070297c?w=800&q=80"
+  },
+  {
+    title: "Greendale Family Home",
+    location: "Greendale, Harare, Zimbabwe",
+    price: "US$900 / month",
+    origPrice: null,
+    type: "RENT",
+    beds: 4, baths: 3, levels: 1, sqft: 2800,
+    desc: "Spacious 4-bedroom family home in Greendale. Large garden, borehole water, solar system, servants quarters. Available from 1st of next month.",
+    img: "https://images.unsplash.com/photo-1570129477492-45c003edd2be?w=800&q=80"
+  },
+  {
+    title: "Msasa Park Townhouse",
+    location: "Msasa Park, Harare, Zimbabwe",
+    price: "US$550 / month",
+    origPrice: null,
+    type: "RENT",
+    beds: 3, baths: 2, levels: 2, sqft: 1500,
+    desc: "Well-maintained 3-bedroom townhouse in a secure complex in Msasa Park. Carport, fitted kitchen, pre-paid electricity. Quiet neighborhood.",
+    img: "https://images.unsplash.com/photo-1484154218962-a197022b5858?w=800&q=80"
+  }
+];
+
+// ===== RENDER PROPERTIES =====
+const INITIAL_SHOW = 4;
+let showAllSale = false;
+
+function specIcon(type) {
+  const icons = {
+    beds: `<svg viewBox="0 0 24 24"><path d="M3 20v-8a2 2 0 012-2h14a2 2 0 012 2v8" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 14h18M5 14V9a2 2 0 012-2h10a2 2 0 012 2v5" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    baths: `<svg viewBox="0 0 24 24"><path d="M4 12h16v4a4 4 0 01-4 4H8a4 4 0 01-4-4v-4zM6 12V6a2 2 0 014 0" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    levels: `<svg viewBox="0 0 24 24"><rect x="2" y="14" width="20" height="7" rx="1" stroke-linecap="round" stroke-linejoin="round"/><rect x="5" y="8" width="14" height="6" rx="1" stroke-linecap="round" stroke-linejoin="round"/><rect x="8" y="3" width="8" height="5" rx="1" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+    sqft: `<svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="1" stroke-linecap="round" stroke-linejoin="round"/><path d="M7 7h10v10H7z" stroke-linecap="round" stroke-linejoin="round"/></svg>`
+  };
+  return icons[type] || '';
+}
+
+function renderCard(p, idx, type) {
+  const specs = (p.beds !== null) ? `
+    <div class="property-specs">
+      <div class="property-spec">${specIcon('beds')}<span class="spec-label">Beds</span><span class="spec-val">${p.beds}</span></div>
+      <div class="property-spec">${specIcon('baths')}<span class="spec-label">Baths</span><span class="spec-val">${p.baths}</span></div>
+      <div class="property-spec">${specIcon('levels')}<span class="spec-label">Levels</span><span class="spec-val">${p.levels}</span></div>
+      <div class="property-spec">${specIcon('sqft')}<span class="spec-label">Sqft</span><span class="spec-val">${p.sqft}</span></div>
+    </div>` : '';
+  const orig = p.origPrice ? `<span class="orig">${p.origPrice}</span>` : '';
+  return `
+    <div class="property-card" onclick="openModal(${type === 'sale' ? idx : idx + 1000})">
+      <div class="property-img-wrap">
+        <img src="${p.img}" alt="${p.title}" loading="lazy">
+        <span class="property-badge">${p.type}</span>
+      </div>
+      <h3>${p.title}</h3>
+      <p class="location">${p.location}</p>
+      <p class="price">${p.price}${orig}</p>
+      ${specs}
+    </div>`;
+}
+
+function renderSale(all) {
+  const grid = document.getElementById('saleGrid');
+  const items = all ? saleProperties : saleProperties.slice(0, INITIAL_SHOW);
+  grid.innerHTML = items.map((p, i) => renderCard(p, i, 'sale')).join('');
+  observeFadeUps();
+}
+
+function renderRent() {
+  const grid = document.getElementById('rentGrid');
+  grid.innerHTML = rentProperties.map((p, i) => renderCard(p, i, 'rent')).join('');
+}
+
+function toggleAllSale() {
+  showAllSale = !showAllSale;
+  renderSale(showAllSale);
+  const btn = document.querySelector('.view-more-wrap .btn-red-outline');
+  if (btn) btn.textContent = showAllSale ? 'View Less' : 'View More';
+}
+
+// ===== MODAL =====
+function openModal(idx) {
+  const p = idx >= 1000 ? rentProperties[idx - 1000] : saleProperties[idx];
+  document.getElementById('modal-img').src = p.img;
+  document.getElementById('modal-badge').textContent = p.type;
+  document.getElementById('modal-title').textContent = p.title;
+  document.getElementById('modal-location').textContent = p.location;
+  document.getElementById('modal-price').textContent = p.price + (p.origPrice ? '  (was ' + p.origPrice + ')' : '');
+  document.getElementById('modal-desc').textContent = p.desc;
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function closeModalOutside(e) {
+  if (e.target === document.getElementById('modal')) closeModal();
+}
+
+// ===== TESTIMONIALS =====
+let testIdx = 0;
+const slides = document.getElementById('testSlides');
+const dotsWrap = document.getElementById('testDots');
+const total = 3;
+for (let i = 0; i < total; i++) {
+  const d = document.createElement('button');
+  d.className = 'dot' + (i === 0 ? ' active' : '');
+  d.onclick = () => goTest(i);
+  dotsWrap.appendChild(d);
+}
+function goTest(i) {
+  testIdx = i;
+  slides.style.transform = `translateX(-${i * 100}%)`;
+  document.querySelectorAll('.dot').forEach((d, j) => d.classList.toggle('active', j === i));
+}
+function slideTest(dir) {
+  goTest((testIdx + dir + total) % total);
+}
+setInterval(() => slideTest(1), 5000);
+
+// ===== NAVBAR =====
+window.addEventListener('scroll', () => {
+  document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 50);
+});
+function setActive(el) {
+  document.querySelectorAll('.nav-links a').forEach(a => a.classList.remove('active'));
+  el.classList.add('active');
+}
+function toggleMenu() {
+  document.getElementById('hamburger').classList.toggle('open');
+  document.getElementById('mobileMenu').classList.toggle('open');
+}
+function closeMobile() {
+  document.getElementById('hamburger').classList.remove('open');
+  document.getElementById('mobileMenu').classList.remove('open');
+}
+
+// ===== HERO ANIMATION =====
+setTimeout(() => document.getElementById('home').classList.add('loaded'), 100);
+
+// ===== FADE UP OBSERVER =====
+function observeFadeUps() {
+  const els = document.querySelectorAll('.fade-up:not(.visible)');
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); obs.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  els.forEach(el => obs.observe(el));
+}
+
+// ===== FORM SUBMIT =====
+function submitForm(e) {
+  e.preventDefault();
+  alert('Thank you! Tim will be in touch shortly.\nYou can also reach him directly on WhatsApp: +263 77 623 8293');
+}
+function scrollContact() {
+  document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+}
+
+// ===== INIT =====
+renderSale(false);
+renderRent();
+observeFadeUps();
+</script>
+</body>
+</html>
